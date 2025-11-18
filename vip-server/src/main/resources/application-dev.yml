@@ -1,0 +1,27 @@
+vip:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    host: localhost
+    port: 3306
+    database: vip1
+    username: root
+    password: root
+
+
+qiniu:
+  accessKey:
+  secretKey:
+  bucketName:
+  domain:
+
+baidu:
+  api:
+    key: "您的百度云API Key"
+    secret-key: "您的百度云Secret Key"
+
+#图片本地保存地址
+file:
+  path: D:\Desktop\git\file
+
+tessdata:
+  path: D:\Desktop\git\tessdata-main

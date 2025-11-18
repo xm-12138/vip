@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ximeng.mapper.VipListMapper">
+
+    <!-- 添加会员SQL -->
+    <insert id="addVipList" parameterType="map">
+        <!-- 首先插入会员信息并获取生成的ID -->
+        <selectKey keyProperty="memberId" resultType="int" order="AFTER">
+            SELECT LAST_INSERT_ID()
+        </selectKey>
+        INSERT INTO member (name, phone, remark)
+        VALUES (#{userName}, #{phone}, #{remark})
+    </insert>
+
+    <!-- 添加车辆信息 -->
+    <insert id="addCar" parameterType="map">
+        INSERT INTO car (member_id, license_plate)
+        VALUES (#{memberId}, #{car})
+    </insert>
+
+    <!-- 添加会员卡信息 -->
+    <insert id="addMembershipCard" parameterType="map">
+        INSERT INTO membership_card (
+            member_id,
+            card_type,
+            amount,
+            remaining_times,
+            discount,
+            valid_start,
+            valid_end
+        ) VALUES (
+                     #{memberId},
+                     #{cardType},
+                     #{money},
+                     #{ciShu},
+                     #{discount},
+                     NOW(),
+                     CASE
+                         WHEN #{validityDate} = '永久有效' THEN NULL
+                         ELSE DATE_ADD(NOW(), INTERVAL CAST(#{validityDate} AS UNSIGNED) YEAR)
+                         END
+                 )
+    </insert>
+
+    <!-- 会员充值SQL（需要根据具体卡类型处理） -->
+    <update id="rechargeVip" parameterType="map">
+        UPDATE membership_card
+        SET amount = amount + #{amount},
+            remaining_times = remaining_times + #{times}
+        WHERE id = #{cardId}
+    </update>
+
+    <!-- 其他SQL语句映射 -->
+
+</mapper>

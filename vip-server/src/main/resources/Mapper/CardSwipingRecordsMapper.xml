@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ximeng.mapper.CardSwipingRecordsMapper">
+
+    <select id="getSwipeRecords" resultType="com.ximeng.vo.SwipeRecordVO">
+        SELECT
+        csr.id,
+        csr.card_id as cardId,
+        mc.card_type as cardType,
+        m.name as memberName,
+        m.phone as memberPhone,
+        e.name as employeeName,
+        csr.swiping_time as swipingTime,
+        csr.remarks,
+        csr.image_path as imagePath,
+        c.license_plate as licensePlate,
+        c.car_model as carModel
+        FROM card_swiping_records csr
+        LEFT JOIN membership_card mc ON csr.card_id = mc.id
+        LEFT JOIN member m ON mc.member_id = m.id
+        LEFT JOIN employee e ON csr.employee_id = e.id
+        LEFT JOIN car c ON m.id = c.member_id
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (
+                m.name LIKE CONCAT('%', #{keyword}, '%')
+                OR c.license_plate LIKE CONCAT('%', #{keyword}, '%')
+                )
+            </if>
+        </where>
+        ORDER BY csr.swiping_time DESC
+    </select>
+
+</mapper>
